@@ -1,10 +1,10 @@
-  {
-    "priority": 4,
-    "title": "Quizora",
-    "shortDescription": "A customizable React quiz app fetching questions from Open Trivia DB.",
-    "cover": "https://placehold.jp/30/dd6699/ffffff/300x150.png?text=Quiz+App",
-    "livePreview": "https://quiz-ayushkr-me.vercel.app/",
-    "type": "Web Application",
-    "siteAge": "2 years old",
-    "githubLink": "https://github.com/itsayushch/quiz-app"
-  }
+{
+  "priority": 4,
+  "title": "Musico - Discord Music Bot",
+  "shortDescription": "Developed a high-quality music bot for Discord with advanced leveling features, using TypeScript. Integrated seamless music playback, supporting multiple formats and sources like YouTube and Spotify. Implemented dynamic features such as user-based playlists and automated admin controls.",
+  "cover": "https://images.unsplash.com/photo-1614680376739-414d95ff43df?w=800&h=400&fit=crop&q=80",
+  "livePreview": "",
+  "type": "Discord Bot",
+  "siteAge": "Open Source",
+  "githubLink": "https://github.com/itsayushch/musico"
+}

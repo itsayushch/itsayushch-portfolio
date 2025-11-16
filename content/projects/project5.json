@@ -1,0 +1,10 @@
+{
+  "priority": 5,
+  "title": "Portfolio Website",
+  "shortDescription": "Built a clean, responsive personal portfolio to showcase projects, skills, and experience with a modern, scalable UI. Developed modular components, integrated GitHub project previews, and optimized performance for fast load times. Deployed via Vercel with CI/CD and global CDN for reliability and quick updates.",
+  "cover": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=400&fit=crop&q=80",
+  "livePreview": "https://itsayushch.vercel.app",
+  "type": "New 🔥",
+  "siteAge": "Active",
+  "githubLink": "https://github.com/itsayushch/itsayushch-portfolio"
+}

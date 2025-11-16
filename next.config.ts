@@ -34,6 +34,10 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
+        hostname: 'i.ibb.co',
+      },
+      {
+        protocol: 'https',
         hostname: 'cdn.jsdelivr.net',
         port: '',
         pathname: '/**',

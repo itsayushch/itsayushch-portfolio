@@ -3,9 +3,9 @@ import Image from 'next/image'
 import { Earning, GithubIcon, Likes, PreviewIcon, Star, Timer } from '../../utils/icons'
 
 const IconText: React.FC<{ icon: string; text: string }> = ({ icon, text }) => (
-  <li className="flex gap-2">
-    <Image src={icon} alt={text} className="size-[18px] md:size-5" />
-    <span className="text-neutral text-sm">{text}</span>
+  <li className="flex items-center gap-1.5">
+    <Image src={icon} alt={text} className="size-4 md:size-[18px] opacity-70" />
+    <span className="text-tertiary-content text-xs md:text-sm font-medium">{text}</span>
   </li>
 )
 
@@ -30,61 +30,93 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ data }) => {
   } = data
 
   return (
-    <div className="bg-secondary border-border flex flex-col justify-between rounded-[14px] border p-5">
-      <div className="flex items-start justify-between gap-2">
-        <div className="flex-1">
-          <div className="flex flex-col flex-wrap gap-3 sm:flex-row sm:items-center">
-            <h3 className="text-secondary-content text-lg font-medium md:font-semibold">{title}</h3>
-            {type && (
-              <span
-                className={`h-7 w-fit rounded-md bg-[#FFFFFF1A] p-1 text-sm ${type === 'New 🔥' ? 'animate-blink text-tag' : 'text-accent'} backdrop-blur-[80px]`}>
-                {type}
-              </span>
-            )}
+    <div className="group relative bg-secondary/40 backdrop-blur-sm border-border/50 hover:border-accent/30 flex flex-col rounded-2xl border transition-all duration-300 ease-out hover:shadow-2xl hover:shadow-accent/5 hover:-translate-y-1 overflow-hidden">
+      {/* Gradient overlay on hover */}
+      <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+      
+      {/* Cover Image */}
+      <div className="relative w-full h-48 overflow-hidden bg-gradient-to-br from-primary/50 to-secondary">
+        <Image
+          src={cover}
+          width={400}
+          height={200}
+          alt={`${title} cover`}
+          className="w-full h-full object-cover"
+        />
+        {/* Overlay gradient */}
+        <div className="absolute inset-0 bg-gradient-to-t from-secondary/90 via-secondary/20 to-transparent" />
+        
+        {/* Type badge */}
+        {type && (
+          <div className="absolute top-4 right-4">
+            <span
+              className={`px-3 py-1.5 rounded-full text-xs font-semibold backdrop-blur-md border ${
+                type === 'New 🔥'
+                  ? 'bg-tag/20 text-tag border-tag/30 animate-blink'
+                  : 'bg-accent/20 text-accent border-accent/30'
+              }`}>
+              {type}
+            </span>
           </div>
-          <ul className="mt-3 flex flex-col flex-wrap gap-2 sm:flex-row sm:gap-4">
-            {(visitors || numberOfSales) && (
-              <IconText text={(visitors || numberOfSales)?.toString() || ''} icon={Likes} />
-            )}
-            {siteAge && <IconText text={siteAge} icon={Timer} />}
-            {earned && <IconText text={earned} icon={Earning} />}
-            {(ratings || githubStars) && (
-              <IconText text={(ratings || githubStars)?.toString() || ''} icon={Star} />
-            )}
-          </ul>
-        </div>
-        <figure className="flex justify-end overflow-hidden">
-          <Image
-            src={cover}
-            width={150}
-            height={80}
-            alt="Project Cover"
-            className="h-[80px] w-[150px] rounded-md object-cover shadow-[0px_1.66px_3.74px_-1.25px_#18274B1F]"
-          />
-        </figure>
+        )}
       </div>
 
-      <div>
-        <div className="bg-primary text-primary-content my-4 h-[100px] overflow-scroll rounded-2xl px-4 py-2">
-          <p className="text-[14px] font-normal md:text-base">{shortDescription}</p>
+      {/* Content */}
+      <div className="relative flex-1 flex flex-col p-6 gap-4">
+        {/* Title */}
+        <div>
+          <h3 className="text-secondary-content text-xl md:text-2xl font-bold mb-2 group-hover:text-accent transition-colors duration-300">
+            {title}
+          </h3>
+          
+          {/* Stats */}
+          {((visitors || numberOfSales) || siteAge || earned || (ratings || githubStars)) && (
+            <ul className="flex flex-wrap gap-3 md:gap-4">
+              {(visitors || numberOfSales) && (
+                <IconText text={(visitors || numberOfSales)?.toString() || ''} icon={Likes} />
+              )}
+              {siteAge && <IconText text={siteAge} icon={Timer} />}
+              {earned && <IconText text={earned} icon={Earning} />}
+              {(ratings || githubStars) && (
+                <IconText text={(ratings || githubStars)?.toString() || ''} icon={Star} />
+              )}
+            </ul>
+          )}
         </div>
-        <div className="flex gap-5">
+
+        {/* Description */}
+        <div className="flex-1">
+          <p className="text-primary-content/80 text-sm md:text-base leading-relaxed line-clamp-4">
+            {shortDescription}
+          </p>
+        </div>
+
+        {/* Links */}
+        <div className="flex flex-wrap gap-3 pt-2 border-t border-border/30">
           {livePreview && (
             <a
               href={livePreview}
-              className="text-accent flex gap-2 text-sm underline underline-offset-[3px] transition-all duration-75 ease-linear hover:scale-105 md:text-base"
-              target="_blank">
-              <PreviewIcon className="h-auto w-[18px] md:w-5" />
-              <span>Live Preview</span>
+              className="group/link flex items-center gap-2 px-4 py-2 bg-accent/10 hover:bg-accent/20 text-accent rounded-lg text-sm font-medium transition-all duration-200 hover:gap-3"
+              target="_blank"
+              rel="noopener noreferrer">
+              <PreviewIcon className="w-4 h-4 md:w-[18px] md:h-[18px]" />
+              <span>Live Demo</span>
+              <svg className="w-3 h-3 transition-transform group-hover/link:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
             </a>
           )}
           {githubLink && (
             <a
               href={githubLink}
-              className="text-accent flex gap-2 text-sm underline underline-offset-[3px] transition-all duration-75 ease-linear hover:scale-105 md:text-base"
-              target="_blank">
-              <GithubIcon className="w-[18px] md:w-5" />
-              <span>Github Link</span>
+              className="group/link flex items-center gap-2 px-4 py-2 bg-secondary-content/5 hover:bg-secondary-content/10 text-secondary-content rounded-lg text-sm font-medium transition-all duration-200 hover:gap-3"
+              target="_blank"
+              rel="noopener noreferrer">
+              <GithubIcon className="w-4 h-4 md:w-[18px] md:h-[18px]" />
+              <span>Source Code</span>
+              <svg className="w-3 h-3 transition-transform group-hover/link:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
             </a>
           )}
         </div>

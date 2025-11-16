@@ -1,10 +1,10 @@
 {
   "priority": 3,
-  "title": "Full-Stack Blog",
-  "shortDescription": "A full‑stack blogging platform built with Next.js & MongoDB.",
-  "cover": "https://placehold.jp/30/dd6699/ffffff/400x200.png?text=Fullstack+Blog",
-  "livePreview": "https://ayush-blog.vercel.app/",
-  "type": "Web Application",
-  "siteAge": "3 years old",
-  "githubLink": "https://github.com/itsayushch/fullstack-blog"
+  "title": "Flipmart",
+  "shortDescription": "Developed and deployed a full-stack, responsive e-commerce platform for browsing and purchasing products. Engineered core features including product listings, category filtering, persistent shopping cart, user authentication, and comprehensive user profile section for managing orders, wishlists, and saved addresses.",
+  "cover": "https://images.unsplash.com/photo-1557821552-17105176677c?w=800&h=400&fit=crop&q=80",
+  "livePreview": "https://flipmart-pgmk.vercel.app/",
+  "type": "E-Commerce",
+  "siteAge": "Deployed on Vercel",
+  "githubLink": "https://github.com/itsayushch/flipmart"
 }

@@ -1,10 +1,10 @@
 {
   "priority": 2,
-  "title": "Clan Management",
-  "shortDescription": "A web app to track and manage clan war strikes for Clash of Clans.",
-  "cover": "https://placehold.jp/30/dd6699/ffffff/400x200.png?text=Clan+Management",
+  "title": "Clan Management System",
+  "shortDescription": "Built a web app to track and manage Clan War strikes for the Illuminati Clan in Clash of Clans, using TypeScript, Next.js and MongoDB. Enabled real-time data synchronization for multi-user collaboration during active wars with an intuitive UI.",
+  "cover": "https://i.ibb.co/qYzWnm6F/Screenshot-2025-11-16-234634.png",
   "livePreview": "https://illuminati-sage.vercel.app/",
-  "type": "Web Application",
+  "type": "Web App",
   "siteAge": "1 year old",
   "githubLink": "https://github.com/itsayushch/clan-management"
 }

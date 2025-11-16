@@ -1,0 +1,10 @@
+{
+  "priority": 6,
+  "title": "ALPH4 - Multi-Purpose Discord Bot",
+  "shortDescription": "Developed a full-featured multi-module Discord bot providing Moderation (auto-mod, bans, logs), ModMail, Economy (coins, gambling, leaderboards), Utility (reminders, roles, giveaways, ticketing), and Welcome automation. Built a dedicated web dashboard for managing bot modules, server settings, permissions, and real-time insights with a clean and responsive UI.",
+  "cover": "https://i.ibb.co/cKf1y4mS/Alph4.png",
+  "livePreview": "https://alph4.xyz/",
+  "type": "Discord Bot",
+  "siteAge": "Multi-Purpose",
+  "githubLink": ""
+}
