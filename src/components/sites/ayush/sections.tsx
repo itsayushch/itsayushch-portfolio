@@ -8,7 +8,7 @@ import { CASE_STUDIES, EXPERIENCE, GITHUB, POSTS, SERVICES, STATS } from "./data
 import { ArrowUpRight, GithubIcon } from "./icons";
 import { Reveal, ScrollTransform } from "./motion";
 import { PillButton } from "./pill-button";
-
+import { StackCard } from "./stack-card";
 
 function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
   return <p className={cn("t-label text-glow-dim", className)}>{children}</p>;
@@ -77,28 +77,25 @@ export function FeaturedWork() {
           title="Selected work"
           button={{ href: GITHUB, label: "ALL PROJECTS" }}
         />
-        <div className="flex w-full flex-col gap-8">
-          {CASE_STUDIES.map((study) => (
-            <article
+        <div className="flex w-full flex-col">
+          {CASE_STUDIES.map((study, i) => (
+            <StackCard
               key={study.title}
-              className="group sticky top-[90px] flex w-full flex-col gap-6 rounded-[10px] bg-ink-2 ring-1 ring-[#ffb36b24] ring-inset p-4 shadow-[0_-12px_40px_#00000040] tab:p-6 desk:top-[120px] desk:h-[600px] desk:flex-row desk:items-center desk:gap-10"
+              index={i}
+              total={CASE_STUDIES.length}
+              className="group relative flex w-full flex-col gap-6 rounded-[10px] bg-ink-2 ring-1 ring-[#ffb36b24] ring-inset p-4 shadow-[0_-12px_40px_#00000059] tab:p-6 desk:h-[600px] desk:flex-row desk:items-center desk:gap-10"
+              mediaClassName="relative h-[260px] w-full shrink-0 overflow-clip rounded-md tab:h-[360px] desk:h-full desk:w-auto desk:flex-1"
+              media={
+                <Image
+                  src={study.image}
+                  alt={`${study.title} cover illustration`}
+                  fill
+                  sizes="(min-width: 1200px) 612px, (min-width: 810px) calc(100vw - 128px), calc(100vw - 72px)"
+                  className="object-cover transition-transform duration-700 ease-framer group-hover:scale-105"
+                  quality={85}
+                />
+              }
             >
-              <div className="relative h-[260px] w-full shrink-0 overflow-clip rounded-md tab:h-[360px] desk:h-full desk:w-auto desk:flex-1">
-                <motion.div
-                  className="absolute inset-0"
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ type: "spring", bounce: 0, duration: 0.7 }}
-                >
-                  <Image
-                    src={study.image}
-                    alt={`${study.title} cover illustration`}
-                    fill
-                    sizes="(min-width: 1200px) 612px, (min-width: 810px) calc(100vw - 128px), calc(100vw - 72px)"
-                    className="object-cover"
-                    quality={85}
-                  />
-                </motion.div>
-              </div>
               <div className="flex w-full flex-col justify-start gap-7 desk:h-full desk:w-[420px] desk:shrink-0 desk:justify-center desk:gap-10 desk:py-4 desk:pr-2">
                 <div className="flex w-full flex-col items-start gap-[18px]">
                   <span className="t-label rounded-full bg-glow px-3 py-1.5 text-ink">{study.year}</span>
@@ -131,7 +128,7 @@ export function FeaturedWork() {
                   </a>
                 </div>
               </div>
-            </article>
+            </StackCard>
           ))}
         </div>
       </div>
